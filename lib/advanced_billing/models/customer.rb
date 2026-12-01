@@ -175,6 +175,23 @@ module AdvancedBilling
     # @return [Integer]
     attr_accessor :branding_theme_id
 
+    # The kind of electronic address held by the customer, such as `ovt_fi` or
+    # `addressing_line_fr`. Returned as `null` when the customer has no
+    # electronic address.
+    # @return [String]
+    attr_accessor :electronic_address_kind
+
+    # The customer's electronic address identifier value. Returned as `null`
+    # when the customer has no electronic address.
+    # @return [String]
+    attr_accessor :electronic_address_value
+
+    # The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or
+    # `auto_enroll`. Returned as `null` when no mode is set. This field is
+    # omitted on sites without invoice-centric billing.
+    # @return [String]
+    attr_accessor :autopay_enrollment
+
     # A mapping from model property names to API property names.
     def self.names
       @_hash = {} if @_hash.nil?
@@ -217,6 +234,9 @@ module AdvancedBilling
         'default_auto_renewal_profile_id'
       @_hash['maxioid'] = 'maxioid'
       @_hash['branding_theme_id'] = 'branding_theme_id'
+      @_hash['electronic_address_kind'] = 'electronic_address_kind'
+      @_hash['electronic_address_value'] = 'electronic_address_value'
+      @_hash['autopay_enrollment'] = 'autopay_enrollment'
       @_hash
     end
 
@@ -259,6 +279,9 @@ module AdvancedBilling
         default_auto_renewal_profile_id
         maxioid
         branding_theme_id
+        electronic_address_kind
+        electronic_address_value
+        autopay_enrollment
       ]
     end
 
@@ -293,6 +316,9 @@ module AdvancedBilling
         default_auto_renewal_profile_id
         maxioid
         branding_theme_id
+        electronic_address_kind
+        electronic_address_value
+        autopay_enrollment
       ]
     end
 
@@ -310,7 +336,9 @@ module AdvancedBilling
                    default_subscription_group_uid: SKIP, salesforce_id: SKIP,
                    tax_exempt_reason: SKIP,
                    default_auto_renewal_profile_id: SKIP, maxioid: SKIP,
-                   branding_theme_id: SKIP, additional_properties: {})
+                   branding_theme_id: SKIP, electronic_address_kind: SKIP,
+                   electronic_address_value: SKIP, autopay_enrollment: SKIP,
+                   additional_properties: {})
       # Add additional model properties to the instance.
       additional_properties.each do |_name, _value|
         instance_variable_set("@#{_name}", _value)
@@ -367,6 +395,9 @@ module AdvancedBilling
       end
       @maxioid = maxioid unless maxioid == SKIP
       @branding_theme_id = branding_theme_id unless branding_theme_id == SKIP
+      @electronic_address_kind = electronic_address_kind unless electronic_address_kind == SKIP
+      @electronic_address_value = electronic_address_value unless electronic_address_value == SKIP
+      @autopay_enrollment = autopay_enrollment unless autopay_enrollment == SKIP
     end
 
     # Creates an instance of the object from a hash.
@@ -436,6 +467,12 @@ module AdvancedBilling
       maxioid = hash.key?('maxioid') ? hash['maxioid'] : SKIP
       branding_theme_id =
         hash.key?('branding_theme_id') ? hash['branding_theme_id'] : SKIP
+      electronic_address_kind =
+        hash.key?('electronic_address_kind') ? hash['electronic_address_kind'] : SKIP
+      electronic_address_value =
+        hash.key?('electronic_address_value') ? hash['electronic_address_value'] : SKIP
+      autopay_enrollment =
+        hash.key?('autopay_enrollment') ? hash['autopay_enrollment'] : SKIP
 
       # Clean out expected properties from Hash.
       additional_properties = hash.reject { |k, _| names.value?(k) }
@@ -477,6 +514,9 @@ module AdvancedBilling
                    default_auto_renewal_profile_id: default_auto_renewal_profile_id,
                    maxioid: maxioid,
                    branding_theme_id: branding_theme_id,
+                   electronic_address_kind: electronic_address_kind,
+                   electronic_address_value: electronic_address_value,
+                   autopay_enrollment: autopay_enrollment,
                    additional_properties: additional_properties)
     end
 
@@ -527,7 +567,9 @@ module AdvancedBilling
       " #{@locale}, default_subscription_group_uid: #{@default_subscription_group_uid},"\
       " salesforce_id: #{@salesforce_id}, tax_exempt_reason: #{@tax_exempt_reason},"\
       " default_auto_renewal_profile_id: #{@default_auto_renewal_profile_id}, maxioid:"\
-      " #{@maxioid}, branding_theme_id: #{@branding_theme_id}, additional_properties:"\
+      " #{@maxioid}, branding_theme_id: #{@branding_theme_id}, electronic_address_kind:"\
+      " #{@electronic_address_kind}, electronic_address_value: #{@electronic_address_value},"\
+      " autopay_enrollment: #{@autopay_enrollment}, additional_properties:"\
       " #{get_additional_properties}>"
     end
 
@@ -552,8 +594,10 @@ module AdvancedBilling
       " #{@default_subscription_group_uid.inspect}, salesforce_id: #{@salesforce_id.inspect},"\
       " tax_exempt_reason: #{@tax_exempt_reason.inspect}, default_auto_renewal_profile_id:"\
       " #{@default_auto_renewal_profile_id.inspect}, maxioid: #{@maxioid.inspect},"\
-      " branding_theme_id: #{@branding_theme_id.inspect}, additional_properties:"\
-      " #{get_additional_properties}>"
+      " branding_theme_id: #{@branding_theme_id.inspect}, electronic_address_kind:"\
+      " #{@electronic_address_kind.inspect}, electronic_address_value:"\
+      " #{@electronic_address_value.inspect}, autopay_enrollment: #{@autopay_enrollment.inspect},"\
+      " additional_properties: #{get_additional_properties}>"
     end
   end
 end

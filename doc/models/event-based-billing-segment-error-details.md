@@ -1,9 +1,9 @@
 
-# Event Based Billing Segment Error
+# Event Based Billing Segment Error Details
 
 ## Structure
 
-`EventBasedBillingSegmentError`
+`EventBasedBillingSegmentErrorDetails`
 
 ## Fields
 
@@ -15,12 +15,15 @@
 ## Example
 
 ```ruby
-event_based_billing_segment_error = EventBasedBillingSegmentError.new(
+event_based_billing_segment_error_details = EventBasedBillingSegmentErrorDetails.new(
   segments: {
     'key0': JSON.parse('{"key1":"val1","key2":"val2"}'),
-    'key1': JSON.parse('{"key1":"val1","key2":"val2"}')
+    'key1': JSON.parse('{"key1":"val1","key2":"val2"}'),
+    'key2': JSON.parse('{"key1":"val1","key2":"val2"}')
   },
   price_point: [
+    'price_point4',
+    'price_point5',
     'price_point6'
   ]
 )

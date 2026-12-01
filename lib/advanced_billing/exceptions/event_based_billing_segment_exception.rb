@@ -10,7 +10,7 @@ module AdvancedBilling
     private_constant :SKIP
 
     # TODO: Write general description for this method
-    # @return [EventBasedBillingSegmentError]
+    # @return [EventBasedBillingSegmentErrorDetails]
     attr_accessor :errors
 
     # The constructor.
@@ -28,7 +28,7 @@ module AdvancedBilling
     def unbox(hash)
       return nil unless hash
 
-      @errors = EventBasedBillingSegmentError.from_hash(hash['errors']) if hash['errors']
+      @errors = EventBasedBillingSegmentErrorDetails.from_hash(hash['errors']) if hash['errors']
     end
 
     # Provides a human-readable string representation of the object.

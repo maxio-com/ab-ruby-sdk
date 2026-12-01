@@ -31,6 +31,9 @@
 | `planless_subscriptions_enabled` | `TrueClass \| FalseClass` | Optional | Indicates whether the site allows subscriptions without a plan. |
 | `portal_enabled` | `TrueClass \| FalseClass` | Optional | Whether the Billing Portal is enabled for this site. |
 | `test` | `TrueClass \| FalseClass` | Optional | - |
+| `entitlements_enabled` | `TrueClass \| FalseClass` | Optional | Whether Entitlements is enabled for this site. |
+| `wallets_enabled` | `TrueClass \| FalseClass` | Optional | Whether Wallets is enabled for this site. |
+| `accepted_payment_types` | `Array[String]` | Optional | Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if no supported payment type is available. |
 
 ## Example
 

@@ -4,8 +4,8 @@
 # APIMATIC v3.0 ( https://www.apimatic.io ).
 
 module AdvancedBilling
-  # EventBasedBillingSegmentError Model.
-  class EventBasedBillingSegmentError < BaseModel
+  # EventBasedBillingSegmentErrorDetails Model.
+  class EventBasedBillingSegmentErrorDetails < BaseModel
     SKIP = Object.new
     private_constant :SKIP
 
@@ -66,9 +66,9 @@ module AdvancedBilling
       additional_properties = hash.reject { |k, _| names.value?(k) }
 
       # Create object from extracted values.
-      EventBasedBillingSegmentError.new(segments: segments,
-                                        price_point: price_point,
-                                        additional_properties: additional_properties)
+      EventBasedBillingSegmentErrorDetails.new(segments: segments,
+                                               price_point: price_point,
+                                               additional_properties: additional_properties)
     end
 
     # Provides a human-readable string representation of the object.

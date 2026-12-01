@@ -98,6 +98,20 @@ module AdvancedBilling
     # @return [TrueClass | FalseClass]
     attr_accessor :test
 
+    # Whether Entitlements is enabled for this site.
+    # @return [TrueClass | FalseClass]
+    attr_accessor :entitlements_enabled
+
+    # Whether Wallets is enabled for this site.
+    # @return [TrueClass | FalseClass]
+    attr_accessor :wallets_enabled
+
+    # Payment types accepted by this site, such as `credit_card` or
+    # `bank_account`. The array is empty if no supported payment type is
+    # available.
+    # @return [Array[String]]
+    attr_accessor :accepted_payment_types
+
     # A mapping from model property names to API property names.
     def self.names
       @_hash = {} if @_hash.nil?
@@ -127,6 +141,9 @@ module AdvancedBilling
         'planless_subscriptions_enabled'
       @_hash['portal_enabled'] = 'portal_enabled'
       @_hash['test'] = 'test'
+      @_hash['entitlements_enabled'] = 'entitlements_enabled'
+      @_hash['wallets_enabled'] = 'wallets_enabled'
+      @_hash['accepted_payment_types'] = 'accepted_payment_types'
       @_hash
     end
 
@@ -155,6 +172,9 @@ module AdvancedBilling
         planless_subscriptions_enabled
         portal_enabled
         test
+        entitlements_enabled
+        wallets_enabled
+        accepted_payment_types
       ]
     end
 
@@ -174,7 +194,9 @@ module AdvancedBilling
                    net_terms: SKIP, multi_frequency_enabled: SKIP,
                    auto_renewals_enabled: SKIP, list_pricing_enabled: SKIP,
                    planless_subscriptions_enabled: SKIP, portal_enabled: SKIP,
-                   test: SKIP, additional_properties: {})
+                   test: SKIP, entitlements_enabled: SKIP,
+                   wallets_enabled: SKIP, accepted_payment_types: SKIP,
+                   additional_properties: {})
       # Add additional model properties to the instance.
       additional_properties.each do |_name, _value|
         instance_variable_set("@#{_name}", _value)
@@ -217,6 +239,9 @@ module AdvancedBilling
       end
       @portal_enabled = portal_enabled unless portal_enabled == SKIP
       @test = test unless test == SKIP
+      @entitlements_enabled = entitlements_enabled unless entitlements_enabled == SKIP
+      @wallets_enabled = wallets_enabled unless wallets_enabled == SKIP
+      @accepted_payment_types = accepted_payment_types unless accepted_payment_types == SKIP
     end
 
     # Creates an instance of the object from a hash.
@@ -261,6 +286,12 @@ module AdvancedBilling
       portal_enabled =
         hash.key?('portal_enabled') ? hash['portal_enabled'] : SKIP
       test = hash.key?('test') ? hash['test'] : SKIP
+      entitlements_enabled =
+        hash.key?('entitlements_enabled') ? hash['entitlements_enabled'] : SKIP
+      wallets_enabled =
+        hash.key?('wallets_enabled') ? hash['wallets_enabled'] : SKIP
+      accepted_payment_types =
+        hash.key?('accepted_payment_types') ? hash['accepted_payment_types'] : SKIP
 
       # Clean out expected properties from Hash.
       additional_properties = hash.reject { |k, _| names.value?(k) }
@@ -288,6 +319,9 @@ module AdvancedBilling
                planless_subscriptions_enabled: planless_subscriptions_enabled,
                portal_enabled: portal_enabled,
                test: test,
+               entitlements_enabled: entitlements_enabled,
+               wallets_enabled: wallets_enabled,
+               accepted_payment_types: accepted_payment_types,
                additional_properties: additional_properties)
     end
 
@@ -307,7 +341,9 @@ module AdvancedBilling
       " multi_frequency_enabled: #{@multi_frequency_enabled}, auto_renewals_enabled:"\
       " #{@auto_renewals_enabled}, list_pricing_enabled: #{@list_pricing_enabled},"\
       " planless_subscriptions_enabled: #{@planless_subscriptions_enabled}, portal_enabled:"\
-      " #{@portal_enabled}, test: #{@test}, additional_properties: #{get_additional_properties}>"
+      " #{@portal_enabled}, test: #{@test}, entitlements_enabled: #{@entitlements_enabled},"\
+      " wallets_enabled: #{@wallets_enabled}, accepted_payment_types: #{@accepted_payment_types},"\
+      " additional_properties: #{get_additional_properties}>"
     end
 
     # Provides a debugging-friendly string with detailed object information.
@@ -328,7 +364,9 @@ module AdvancedBilling
       " #{@multi_frequency_enabled.inspect}, auto_renewals_enabled:"\
       " #{@auto_renewals_enabled.inspect}, list_pricing_enabled: #{@list_pricing_enabled.inspect},"\
       " planless_subscriptions_enabled: #{@planless_subscriptions_enabled.inspect},"\
-      " portal_enabled: #{@portal_enabled.inspect}, test: #{@test.inspect}, additional_properties:"\
+      " portal_enabled: #{@portal_enabled.inspect}, test: #{@test.inspect}, entitlements_enabled:"\
+      " #{@entitlements_enabled.inspect}, wallets_enabled: #{@wallets_enabled.inspect},"\
+      " accepted_payment_types: #{@accepted_payment_types.inspect}, additional_properties:"\
       " #{get_additional_properties}>"
     end
   end
