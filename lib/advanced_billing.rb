@@ -258,6 +258,7 @@ require_relative 'advanced_billing/models/endpoint'
 require_relative 'advanced_billing/models/endpoint_response'
 require_relative 'advanced_billing/models/errors'
 require_relative 'advanced_billing/models/event'
+require_relative 'advanced_billing/models/event_based_billing_segment_error'
 require_relative 'advanced_billing/models/event_response'
 require_relative 'advanced_billing/models/failed_payment_event_data'
 require_relative 'advanced_billing/models/feature'
@@ -771,6 +772,8 @@ require_relative 'advanced_billing/exceptions/' \
                  'error_string_map_response_exception'
 require_relative 'advanced_billing/exceptions/' \
                  'event_based_billing_list_segments_errors_exception'
+require_relative 'advanced_billing/exceptions/' \
+                 'event_based_billing_segment_exception'
 require_relative 'advanced_billing/exceptions/' \
                  'event_based_billing_segment_write_error_response_exception'
 require_relative 'advanced_billing/exceptions/' \

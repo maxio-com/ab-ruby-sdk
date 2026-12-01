@@ -281,7 +281,7 @@ module AdvancedBilling
                     .local_error_template('422',
                                           'HTTP Response Not OK. Status code: {$statusCode}.'\
                                            ' Response: \'{$response.body}\'.',
-                                          APIException))
+                                          EventBasedBillingSegmentException))
         .execute
     end
 
@@ -336,7 +336,7 @@ module AdvancedBilling
                     .local_error_template('422',
                                           'HTTP Response Not OK. Status code: {$statusCode}.'\
                                            ' Response: \'{$response.body}\'.',
-                                          APIException))
+                                          EventBasedBillingSegmentException))
         .execute
     end
   end
