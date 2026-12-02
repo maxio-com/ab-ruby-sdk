@@ -82,6 +82,14 @@ module AdvancedBilling
     # @return [TrueClass | FalseClass]
     attr_accessor :auto_renewals_enabled
 
+    # Indicates whether the site has list vs sales pricing enabled.
+    # @return [TrueClass | FalseClass]
+    attr_accessor :list_pricing_enabled
+
+    # Indicates whether the site allows subscriptions without a plan.
+    # @return [TrueClass | FalseClass]
+    attr_accessor :planless_subscriptions_enabled
+
     # Whether the Billing Portal is enabled for this site.
     # @return [TrueClass | FalseClass]
     attr_accessor :portal_enabled
@@ -89,6 +97,20 @@ module AdvancedBilling
     # Whether the Billing Portal is enabled for this site.
     # @return [TrueClass | FalseClass]
     attr_accessor :test
+
+    # Whether Entitlements is enabled for this site.
+    # @return [TrueClass | FalseClass]
+    attr_accessor :entitlements_enabled
+
+    # Whether Wallets is enabled for this site.
+    # @return [TrueClass | FalseClass]
+    attr_accessor :wallets_enabled
+
+    # Payment types accepted by this site, such as `credit_card` or
+    # `bank_account`. The array is empty if no supported payment type is
+    # available.
+    # @return [Array[String]]
+    attr_accessor :accepted_payment_types
 
     # A mapping from model property names to API property names.
     def self.names
@@ -114,8 +136,14 @@ module AdvancedBilling
       @_hash['net_terms'] = 'net_terms'
       @_hash['multi_frequency_enabled'] = 'multi_frequency_enabled'
       @_hash['auto_renewals_enabled'] = 'auto_renewals_enabled'
+      @_hash['list_pricing_enabled'] = 'list_pricing_enabled'
+      @_hash['planless_subscriptions_enabled'] =
+        'planless_subscriptions_enabled'
       @_hash['portal_enabled'] = 'portal_enabled'
       @_hash['test'] = 'test'
+      @_hash['entitlements_enabled'] = 'entitlements_enabled'
+      @_hash['wallets_enabled'] = 'wallets_enabled'
+      @_hash['accepted_payment_types'] = 'accepted_payment_types'
       @_hash
     end
 
@@ -140,8 +168,13 @@ module AdvancedBilling
         net_terms
         multi_frequency_enabled
         auto_renewals_enabled
+        list_pricing_enabled
+        planless_subscriptions_enabled
         portal_enabled
         test
+        entitlements_enabled
+        wallets_enabled
+        accepted_payment_types
       ]
     end
 
@@ -159,8 +192,11 @@ module AdvancedBilling
                    default_payment_collection_method: SKIP,
                    organization_address: SKIP, tax_configuration: SKIP,
                    net_terms: SKIP, multi_frequency_enabled: SKIP,
-                   auto_renewals_enabled: SKIP, portal_enabled: SKIP,
-                   test: SKIP, additional_properties: {})
+                   auto_renewals_enabled: SKIP, list_pricing_enabled: SKIP,
+                   planless_subscriptions_enabled: SKIP, portal_enabled: SKIP,
+                   test: SKIP, entitlements_enabled: SKIP,
+                   wallets_enabled: SKIP, accepted_payment_types: SKIP,
+                   additional_properties: {})
       # Add additional model properties to the instance.
       additional_properties.each do |_name, _value|
         instance_variable_set("@#{_name}", _value)
@@ -196,8 +232,16 @@ module AdvancedBilling
       @net_terms = net_terms unless net_terms == SKIP
       @multi_frequency_enabled = multi_frequency_enabled unless multi_frequency_enabled == SKIP
       @auto_renewals_enabled = auto_renewals_enabled unless auto_renewals_enabled == SKIP
+      @list_pricing_enabled = list_pricing_enabled unless list_pricing_enabled == SKIP
+      unless planless_subscriptions_enabled == SKIP
+        @planless_subscriptions_enabled =
+          planless_subscriptions_enabled
+      end
       @portal_enabled = portal_enabled unless portal_enabled == SKIP
       @test = test unless test == SKIP
+      @entitlements_enabled = entitlements_enabled unless entitlements_enabled == SKIP
+      @wallets_enabled = wallets_enabled unless wallets_enabled == SKIP
+      @accepted_payment_types = accepted_payment_types unless accepted_payment_types == SKIP
     end
 
     # Creates an instance of the object from a hash.
@@ -235,9 +279,19 @@ module AdvancedBilling
         hash.key?('multi_frequency_enabled') ? hash['multi_frequency_enabled'] : SKIP
       auto_renewals_enabled =
         hash.key?('auto_renewals_enabled') ? hash['auto_renewals_enabled'] : SKIP
+      list_pricing_enabled =
+        hash.key?('list_pricing_enabled') ? hash['list_pricing_enabled'] : SKIP
+      planless_subscriptions_enabled =
+        hash.key?('planless_subscriptions_enabled') ? hash['planless_subscriptions_enabled'] : SKIP
       portal_enabled =
         hash.key?('portal_enabled') ? hash['portal_enabled'] : SKIP
       test = hash.key?('test') ? hash['test'] : SKIP
+      entitlements_enabled =
+        hash.key?('entitlements_enabled') ? hash['entitlements_enabled'] : SKIP
+      wallets_enabled =
+        hash.key?('wallets_enabled') ? hash['wallets_enabled'] : SKIP
+      accepted_payment_types =
+        hash.key?('accepted_payment_types') ? hash['accepted_payment_types'] : SKIP
 
       # Clean out expected properties from Hash.
       additional_properties = hash.reject { |k, _| names.value?(k) }
@@ -261,8 +315,13 @@ module AdvancedBilling
                net_terms: net_terms,
                multi_frequency_enabled: multi_frequency_enabled,
                auto_renewals_enabled: auto_renewals_enabled,
+               list_pricing_enabled: list_pricing_enabled,
+               planless_subscriptions_enabled: planless_subscriptions_enabled,
                portal_enabled: portal_enabled,
                test: test,
+               entitlements_enabled: entitlements_enabled,
+               wallets_enabled: wallets_enabled,
+               accepted_payment_types: accepted_payment_types,
                additional_properties: additional_properties)
     end
 
@@ -280,7 +339,10 @@ module AdvancedBilling
       " #{@default_payment_collection_method}, organization_address: #{@organization_address},"\
       " tax_configuration: #{@tax_configuration}, net_terms: #{@net_terms},"\
       " multi_frequency_enabled: #{@multi_frequency_enabled}, auto_renewals_enabled:"\
-      " #{@auto_renewals_enabled}, portal_enabled: #{@portal_enabled}, test: #{@test},"\
+      " #{@auto_renewals_enabled}, list_pricing_enabled: #{@list_pricing_enabled},"\
+      " planless_subscriptions_enabled: #{@planless_subscriptions_enabled}, portal_enabled:"\
+      " #{@portal_enabled}, test: #{@test}, entitlements_enabled: #{@entitlements_enabled},"\
+      " wallets_enabled: #{@wallets_enabled}, accepted_payment_types: #{@accepted_payment_types},"\
       " additional_properties: #{get_additional_properties}>"
     end
 
@@ -300,8 +362,12 @@ module AdvancedBilling
       " #{@organization_address.inspect}, tax_configuration: #{@tax_configuration.inspect},"\
       " net_terms: #{@net_terms.inspect}, multi_frequency_enabled:"\
       " #{@multi_frequency_enabled.inspect}, auto_renewals_enabled:"\
-      " #{@auto_renewals_enabled.inspect}, portal_enabled: #{@portal_enabled.inspect}, test:"\
-      " #{@test.inspect}, additional_properties: #{get_additional_properties}>"
+      " #{@auto_renewals_enabled.inspect}, list_pricing_enabled: #{@list_pricing_enabled.inspect},"\
+      " planless_subscriptions_enabled: #{@planless_subscriptions_enabled.inspect},"\
+      " portal_enabled: #{@portal_enabled.inspect}, test: #{@test.inspect}, entitlements_enabled:"\
+      " #{@entitlements_enabled.inspect}, wallets_enabled: #{@wallets_enabled.inspect},"\
+      " accepted_payment_types: #{@accepted_payment_types.inspect}, additional_properties:"\
+      " #{get_additional_properties}>"
     end
   end
 end

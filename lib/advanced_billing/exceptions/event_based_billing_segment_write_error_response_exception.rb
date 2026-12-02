@@ -4,15 +4,14 @@
 # APIMATIC v3.0 ( https://www.apimatic.io ).
 
 module AdvancedBilling
-  # Event Based Billing Segment Errors class.
-  class EventBasedBillingSegmentErrorsException < APIException
+  # Errors returned when creating or updating a single segment. Validation
+  # problems use the per-field error map; a write to a subscription's custom
+  # price point returns a `price_point` error.
+  class EventBasedBillingSegmentWriteErrorResponseException < APIException
     SKIP = Object.new
     private_constant :SKIP
 
-    # The key of the object would be a number (an index in the request array)
-    # where the error occurred. In the value object, the key represents the
-    # field and the value is an array with error messages. In most cases, this
-    # object would contain just one key.
+    # TODO: Write general description for this method
     # @return [Hash[String, Object]]
     attr_accessor :errors
 

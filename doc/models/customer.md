@@ -33,7 +33,10 @@
 | `portal_invite_last_accepted_at` | `DateTime` | Optional | The timestamp of when the Billing Portal invite was last accepted |
 | `tax_exempt` | `TrueClass \| FalseClass` | Optional | The tax exempt status for the customer. Acceptable values are true or 1 for true and false or 0 for false. |
 | `surcharging` | `TrueClass \| FalseClass` | Optional | Whether surcharging is enabled for the customer. Only included on sites where surcharging control is enabled. |
-| `vat_number` | `String` | Optional | The VAT business identification number for the customer. This number is used to determine VAT tax opt out rules. It is not validated when added or updated on a customer record. Instead, it is validated via VIES before calculating taxes. Only valid business identification numbers will allow for VAT opt out. |
+| `vat_number` | `String` | Optional | The VAT business identification number for the customer. This number is used to determine VAT tax opt out rules. It is not validated when added or updated on a customer record. Instead, it is validated via VIES before calculating taxes. Only valid business identification numbers will allow for VAT opt out. When the customer holds an entity identifier, this field returns that identifier's value, whatever its kind. |
+| `vat_country` | `String` | Optional | The two-letter ISO 3166-1 country code that qualifies the customer's VAT number. Set to `null` when an identifier is stored through `entity_identifier_kind` for a kind that is not tied to a VAT country, meaning `company_reg`, `gln`, `duns`, or `lei`. |
+| `entity_identifier_kind` | [`EntityIdentifierKind`](../../doc/models/entity-identifier-kind.md) | Optional | The kind of tax or business identifier held by the customer. Returned as `null` when the customer has no entity identifier, including a legacy customer whose `vat_number` predates entity identifiers. |
+| `entity_identifier_value` | `String` | Optional | The value of the customer's tax or business identifier. Returned as `null` when the customer has no entity identifier. |
 | `parent_id` | `Integer` | Optional | The parent ID in Chargify if applicable. Parent is another Customer object. |
 | `locale` | `String` | Optional | The locale for the customer to identify language-region |
 | `default_subscription_group_uid` | `String` | Optional | - |
@@ -42,6 +45,9 @@
 | `default_auto_renewal_profile_id` | `Integer` | Optional | The default auto-renewal profile ID for the customer |
 | `maxioid` | `String` | Optional | The Maxio-generated unique identifier for the customer. |
 | `branding_theme_id` | `Integer` | Optional | The ID of the Branding Theme assigned to this customer as the customer's default Branding Theme. This customer-level Branding Theme is used when a subscription does not have its own subscription-level Branding Theme.  Available only when Branding Themes are enabled for the site. |
+| `electronic_address_kind` | `String` | Optional | The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`. Returned as `null` when the customer has no electronic address. |
+| `electronic_address_value` | `String` | Optional | The customer's electronic address identifier value. Returned as `null` when the customer has no electronic address. |
+| `autopay_enrollment` | `String` | Optional | The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as `null` when no mode is set. This field is omitted on sites without invoice-centric billing. |
 
 ## Example
 
